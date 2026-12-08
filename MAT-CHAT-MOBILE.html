@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>MAT CHAT MOBILE</title>
+
+<style>
+:root{
+    --bg:#080808;
+    --panel:#101010;
+    --panel2:#181818;
+    --border:#292929;
+    --blue:#087cff;
+    --text:#fff;
+    --muted:#858585;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.app{
+    display:flex;
+    height:100vh;
+    height:100dvh;
+}
+.sidebar{
+    width:340px;
+    min-width:280px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+}
+.header{
+    height:65px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+}
+.logo{
+    color:var(--blue);
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.icon-button{
+    width:40px;
+    height:40px;
+    border:1px solid #303030;
+    border-radius:10px;
+    color:white;
+    background:var(--panel2);
+    font-size:25px;
+}
+.search{
+    margin:15px;
+    padding:13px;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:9px;
+    color:white;
+    outline:none;
+}
+.tabs{
+    display:flex;
+    gap:8px;
+    padding:0 15px 12px;
+}
+.tab{
+    flex:1;
+    padding:10px;
+    border:1px solid var(--border);
+    background:var(--panel2);
+    color:var(--muted);
+    border-radius:8px;
+}
+.tab.active{
+    background:var(--blue);
+    color:white;
+}
+.chat-list{
+    flex:1;
+    overflow-y:auto;
+}
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:35px 15px;
+    font-size:13px;
+}
+.chat-item{
+    padding:16px;
+    border-bottom:1px solid #202020;
+    cursor:pointer;
+}
+.chat-item:hover,.chat-item.active{
+    background:#202020;
+}
+.chat-item h4{
+    font-size:14px;
+    margin-bottom:6px;
+}
+.chat-item p{
+    font-size:12px;
+    color:var(--muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.account{
+    padding:15px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+    overflow-wrap:anywhere;
+}
+.account strong{color:white}
+.logout{
+    margin-top:8px;
+    padding:9px 13px;
+    background:#202020;
+    border:1px solid #333;
+    border-radius:8px;
+    color:white;
+}
+.chat-area{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+.chat-header{
+    min-height:65px;
+    padding:0 20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.back-button{
+    display:none;
+    width:40px;
+    height:40px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--panel2);
+    color:white;
+    font-size:22px;
+}
+.avatar{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--blue);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+.chat-info{flex:1;min-width:0}
+.chat-info h3{font-size:15px}
+.chat-info p{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:4px;
+}
+.messages{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.welcome{
+    margin:auto;
+    text-align:center;
+    color:#555;
+}
+.welcome h2{
+    color:var(--blue);
+    margin-bottom:10px;
+}
+.welcome p{font-size:13px}
+.message{
+    max-width:75%;
+    padding:11px 14px;
+    border-radius:12px;
+    background:#202020;
+    align-self:flex-start;
+    overflow-wrap:anywhere;
+}
+.message.mine{
+    background:#0757a8;
+    align-self:flex-end;
+}
+.sender{
+    font-size:11px;
+    color:#b8d8ff;
+    margin-bottom:5px;
+}
+.message-text{
+    font-size:14px;
+    white-space:pre-wrap;
+}
+.message-time{
+    font-size:10px;
+    color:#bbb;
+    margin-top:6px;
+    text-align:right;
+}
+.composer{
+    display:flex;
+    gap:9px;
+    padding:13px;
+    padding-bottom:max(13px,env(safe-area-inset-bottom));
+    border-top:1px solid var(--border);
+}
+.composer input{
+    flex:1;
+    min-width:0;
+    background:#111;
+    color:white;
+    border:1px solid #303030;
+    border-radius:10px;
+    padding:13px;
+    outline:none;
+}
+.composer input:focus{border-color:var(--blue)}
+.send{
+    min-width:75px;
+    padding:12px;
+    background:var(--blue);
+    border:0;
+    border-radius:10px;
+    color:white;
+    font-weight:bold;
+}
+.status-bar{
+    font-size:11px;
+    color:#777;
+    padding:7px 14px;
+    border-top:1px solid #202020;
+}
+.auth-screen{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    padding-bottom:max(20px,env(safe-area-inset-bottom));
+    overflow-y:auto;
+}
+.auth-card{
+    width:100%;
+    max-width:390px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:26px;
+}
+.auth-logo{
+    text-align:center;
+    color:var(--blue);
+    font-size:29px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+.auth-sub{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:27px;
+}
+.auth-card h2{
+    font-size:19px;
+    margin-bottom:20px;
+}
+.field{margin-bottom:15px}
+.field label{
+    display:block;
+    font-size:12px;
+    color:#aaa;
+    margin-bottom:8px;
+}
+.field input{
+    width:100%;
+    padding:14px;
+    background:var(--bg);
+    border:1px solid #303030;
+    border-radius:9px;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+.field input:focus{border-color:var(--blue)}
+.primary{
+    width:100%;
+    padding:14px;
+    background:var(--blue);
+    border:0;
+    border-radius:9px;
+    color:white;
+    font-weight:bold;
+    margin-top:8px;
+}
+.switch{
+    text-align:center;
+    color:#888;
+    font-size:13px;
+    margin-top:20px;
+}
+.switch button{
+    background:none;
+    border:0;
+    color:var(--blue);
+    padding:5px;
+}
+.notice{
+    font-size:12px;
+    line-height:1.5;
+    color:#777;
+    margin-top:16px;
+    text-align:center;
+}
+.status{
+    font-size:12px;
+    color:#aaa;
+    min-height:18px;
+    margin-top:12px;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+
+/* TAMPILAN KHUSUS HP */
+@media(max-width:650px){
+    .app{display:block}
+    .sidebar{
+        width:100%;
+        min-width:0;
+        height:100%;
+        border-right:0;
+    }
+    .header{
+        height:62px;
+        padding:0 17px;
+    }
+    .logo{font-size:21px}
+    .search{
+        margin:13px;
+        padding:13px;
+        width:calc(100% - 26px);
+        font-size:14px;
+    }
+    .tabs{
+        padding:0 13px 12px;
+        gap:7px;
+        flex-direction:row;
+    }
+    .tab{
+        font-size:12px;
+        padding:10px 5px;
+    }
+    .chat-item{padding:16px}
+    .chat-item h4{font-size:14px}
+    .chat-item p{font-size:12px}
+    .account{
+        padding:13px 16px;
+        padding-bottom:max(13px,env(safe-area-inset-bottom));
+        font-size:12px;
+    }
+
+    .chat-area{
+        display:none;
+        width:100%;
+        height:100%;
+    }
+    .app.chat-open .sidebar{display:none}
+    .app.chat-open .chat-area{display:flex}
+
+    .chat-header{
+        min-height:62px;
+        padding:0 12px;
+        gap:10px;
+    }
+    .back-button{
+        display:block;
+        flex-shrink:0;
+    }
+    .chat-info h3{font-size:14px}
+    .messages{padding:13px}
+    .message{
+        max-width:88%;
+        padding:11px 13px;
+    }
+    .message-text{font-size:14px}
+    .composer{
+        padding:10px;
+        padding-bottom:max(10px,env(safe-area-inset-bottom));
+        gap:8px;
+    }
+    .composer input{
+        padding:13px;
+        font-size:14px;
+    }
+    .send{
+        min-width:68px;
+        padding:12px 9px;
+        font-size:12px;
+    }
+    .auth-card{padding:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+    <aside class="sidebar">
+        <div class="header">
+            <div class="logo">MAT CHAT</div>
+            <button class="icon-button" id="createButton">+</button>
+        </div>
+
+        <input class="search" id="searchInput"
+            placeholder="Cari chat atau MAT ID...">
+
+        <div class="tabs">
+            <button class="tab active" data-filter="all">Semua</button>
+            <button class="tab" data-filter="private">Pribadi</button>
+            <button class="tab" data-filter="group">Grup</button>
+        </div>
+
+        <div class="chat-list" id="chatList">
+            <div class="empty">Belum ada percakapan</div>
+        </div>
+
+        <div class="account" id="accountInfo">Belum login</div>
+    </aside>
+
+    <main class="chat-area">
+        <div class="chat-header">
+            <button class="back-button" id="backButton">‹</button>
+            <div class="avatar" id="chatAvatar">M</div>
+            <div class="chat-info">
+                <h3 id="chatTitle">MAT CHAT</h3>
+                <p id="chatSubtitle">Selamat datang</p>
+            </div>
+        </div>
+
+        <div class="messages" id="messages">
+            <div class="welcome">
+                <h2>MAT CHAT</h2>
+                <p>Pilih percakapan untuk mulai mengobrol.</p>
+            </div>
+        </div>
+
+        <div class="status-bar" id="connectionStatus">
+            Menghubungkan...
+        </div>
+
+        <div class="composer">
+            <input id="messageInput" placeholder="Tulis pesan..." disabled>
+            <button class="send" id="sendButton" disabled>KIRIM</button>
+        </div>
+    </main>
+</div>
+
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="auth-logo">MAT CHAT</div>
+        <div class="auth-sub">Messaging Platform by MAT Audio Project</div>
+
+        <h2 id="formTitle">Masuk ke akun</h2>
+
+        <form id="authForm">
+            <div class="field" id="usernameField" hidden>
+                <label>Username</label>
+                <input id="username" type="text" maxlength="20"
+                    placeholder="Contoh: rahmat_khoiri">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input id="email" type="email" required
+                    placeholder="Masukkan email">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input id="password" type="password" minlength="6"
+                    required placeholder="Masukkan password">
+            </div>
+
+            <button class="primary" id="submitButton" type="submit">
+                Masuk
+            </button>
+        </form>
+
+        <div class="status" id="status"></div>
+
+        <div class="switch">
+            <span id="switchText">Belum punya akun?</span>
+            <button id="switchMode" type="button">Daftar</button>
+        </div>
+
+        <div class="notice">
+            Daftar menggunakan email dan password.
+            Tidak membutuhkan nomor telepon.
+        </div>
+    </div>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth, createUserWithEmailAndPassword,
+    signInWithEmailAndPassword, onAuthStateChanged,
+    signOut, deleteUser
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getDatabase, ref, set, get, push, update,
+    onValue, runTransaction
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyApSA7O_DTkoGvhoZM_88KwOcPaC7pgjKo",
+    authDomain: "mat-chat-41c42.firebaseapp.com",
+    databaseURL: "https://mat-chat-41c42-default-rtdb.firebaseio.com",
+    projectId: "mat-chat-41c42",
+    storageBucket: "mat-chat-41c42.firebasestorage.app",
+    messagingSenderId: "918472590350",
+    appId: "1:918472590350:web:a39ae1e6ddcf299917685f"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getDatabase(firebaseApp);
+
+const $ = id => document.getElementById(id);
+
+let isRegister = false;
+let currentUser = null;
+let currentProfile = null;
+let activeChatId = null;
+let activeFilter = "all";
+let chatData = {};
+let chatListeners = {};
+let userChatsListener = null;
+let messageListener = null;
+let registrationInProgress = false;
+let profileCache = {};
+
+function showStatus(message){
+    $("status").textContent = message;
+}
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",
+        '"':"&quot;","'":"&#039;"
+    })[char]);
+}
+
+function makeMatId(){
+    return "MAT-" + Math.floor(100000 + Math.random() * 900000);
+}
+
+function translateError(error){
+    const errors = {
+        "auth/email-already-in-use":"Email sudah terdaftar.",
+        "auth/invalid-email":"Format email tidak valid.",
+        "auth/weak-password":"Password minimal 6 karakter.",
+        "auth/invalid-credential":"Email atau password salah.",
+        "auth/network-request-failed":"Koneksi internet bermasalah.",
+        "auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi nanti.",
+        "PERMISSION_DENIED":"Akses database ditolak. Periksa Firebase Rules."
+    };
+    return errors[error.code] || error.message || "Terjadi kesalahan.";
+}
+
+/* MODE LOGIN / DAFTAR */
+$("switchMode").addEventListener("click",()=>{
+    isRegister = !isRegister;
+    $("usernameField").hidden = !isRegister;
+    $("username").required = isRegister;
+
+    $("formTitle").textContent = isRegister
+        ? "Buat akun MAT CHAT" : "Masuk ke akun";
+
+    $("submitButton").textContent = isRegister ? "Daftar" : "Masuk";
+    $("switchText").textContent = isRegister
+        ? "Sudah punya akun?" : "Belum punya akun?";
+    $("switchMode").textContent = isRegister ? "Masuk" : "Daftar";
+    showStatus("");
+});
+
+/* REGISTER */
+async function registerUser(){
+    const username = $("username").value.trim();
+    const usernameKey = username.toLowerCase();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if(!/^[a-zA-Z0-9_]{1,20}$/.test(username)){
+        throw new Error("Username harus 1–20 karakter. Gunakan huruf, angka, atau underscore.");
+    }
+
+    let credential = null;
+    let usernameReserved = false;
+    let matId = null;
+
+    registrationInProgress = true;
+
+    try{
+        credential = await createUserWithEmailAndPassword(auth,email,password);
+        const uid = credential.user.uid;
+
+        const usernameResult = await runTransaction(
+            ref(db,"usernames/"+usernameKey),
+            value => value === null ? uid : undefined
+        );
+
+        if(!usernameResult.committed){
+            throw new Error("Username sudah digunakan.");
+        }
+        usernameReserved = true;
+
+        for(let i=0;i<20;i++){
+            const candidate = makeMatId();
+
+            const result = await runTransaction(
+                ref(db,"matIds/"+candidate),
+                value => value === null ? uid : undefined
+            );
+
+            if(result.committed){
+                matId = candidate;
+                break;
+            }
+        }
+
+        if(!matId) throw new Error("Gagal membuat MAT ID. Coba lagi.");
+
+        await set(ref(db,"users/"+uid),{
+            uid,
+            username,
+            usernameKey,
+            matId,
+            createdAt:Date.now()
+        });
+
+    }catch(error){
+        if(credential){
+            const uid = credential.user.uid;
+
+            if(usernameReserved){
+                await set(ref(db,"usernames/"+usernameKey),null).catch(()=>{});
+            }
+
+            if(matId){
+                await set(ref(db,"matIds/"+matId),null).catch(()=>{});
+            }
+
+            await deleteUser(credential.user).catch(()=>{});
+        }
+        throw error;
+    }finally{
+        registrationInProgress = false;
+    }
+
+    if(auth.currentUser) await loadUser(auth.currentUser);
+}
+
+/* LOGIN */
+async function loginUser(){
+    await signInWithEmailAndPassword(
+        auth,
+        $("email").value.trim(),
+        $("password").value
+    );
+}
+
+/* SUBMIT FORM */
+$("authForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+
+    $("submitButton").disabled = true;
+    showStatus("Menghubungkan ke Firebase...");
+
+    try{
+        if(isRegister){
+            await registerUser();
+        }else{
+            await loginUser();
+        }
+    }catch(error){
+        showStatus(translateError(error));
+    }finally{
+        $("submitButton").disabled = false;
+    }
+});
+
+/* AUTH STATE */
+onAuthStateChanged(auth,user=>{
+    currentUser = user;
+
+    if(registrationInProgress) return;
+
+    if(!user){
+        closeApplication();
+        return;
+    }
+
+    loadUser(user);
+});
+
+async function loadUser(user){
+    try{
+        const snapshot = await get(ref(db,"users/"+user.uid));
+
+        if(!snapshot.exists()){
+            $("authScreen").style.display = "flex";
+            showStatus("Profil tidak ditemukan. Periksa data akun.");
+            return;
+        }
+
+        currentProfile = snapshot.val();
+
+        $("authScreen").style.display = "none";
+        $("accountInfo").innerHTML = `
+            <strong>${escapeHTML(currentProfile.username)}</strong><br>
+            MAT ID: ${escapeHTML(currentProfile.matId)}<br>
+            <button class="logout" id="logoutButton">Keluar</button>
+        `;
+
+        $("logoutButton").onclick = async()=>{
+            await signOut(auth);
+        };
+
+        $("connectionStatus").textContent = "Terhubung ke Firebase";
+        listenUserChats();
+
+    }catch(error){
+        $("connectionStatus").textContent =
+            "Gagal memuat profil: "+error.message;
+    }
+}
+
+function closeApplication(){
+    $("authScreen").style.display = "flex";
+    $("accountInfo").textContent = "Belum login";
+    $("chatList").innerHTML =
+        '<div class="empty">Belum ada percakapan</div>';
+
+    if(userChatsListener) userChatsListener();
+    if(messageListener) messageListener();
+
+    Object.values(chatListeners).forEach(stop=>stop());
+
+    chatListeners = {};
+    userChatsListener = null;
+    messageListener = null;
+    chatData = {};
+    activeChatId = null;
+    currentProfile = null;
+
+    $("app").classList.remove("chat-open");
+
+    $("messages").innerHTML = `
+        <div class="welcome">
+            <h2>MAT CHAT</h2>
+            <p>Pilih percakapan untuk mulai mengobrol.</p>
+        </div>
+    `;
+
+    $("chatTitle").textContent = "MAT CHAT";
+    $("chatSubtitle").textContent = "Selamat datang";
+    $("messageInput").disabled = true;
+    $("sendButton").disabled = true;
+}
+
+/* DAFTAR CHAT */
+function listenUserChats(){
+    if(userChatsListener) userChatsListener();
+
+    userChatsListener = onValue(
+        ref(db,"userChats/"+currentUser.uid),
+        snapshot=>{
+            const memberships = snapshot.val() || {};
+            const ids = new Set(Object.keys(memberships));
+
+            for(const id of Object.keys(chatListeners)){
+                if(!ids.has(id)){
+                    chatListeners[id]();
+                    delete chatListeners[id];
+                    delete chatData[id];
+                }
+            }
+
+            for(const id of ids){
+                if(chatListeners[id]) continue;
+
+                chatListeners[id] = onValue(
+                    ref(db,"chats/"+id),
+                    chatSnapshot=>{
+                        if(chatSnapshot.exists()){
+                            chatData[id] = {id,...chatSnapshot.val()};
+                        }else{
+                            delete chatData[id];
+                        }
+                        renderChatList();
+                    },
+                    error=>{
+                        $("connectionStatus").textContent =
+                            "Gagal memuat chat: "+error.message;
+                    }
+                );
+            }
+
+            renderChatList();
+        },
+        error=>{
+            $("connectionStatus").textContent =
+                "Database menolak akses daftar chat: "+error.message;
+        }
+    );
+}
+
+/* TAMPILKAN DAFTAR CHAT */
+function renderChatList(){
+    const list = $("chatList");
+    list.innerHTML = "";
+
+    const query = $("searchInput").value.trim().toLowerCase();
+
+    const chats = Object.values(chatData)
+        .filter(chat=>{
+            if(activeFilter !== "all" && chat.type !== activeFilter) return false;
+
+            const haystack = (
+                (chat.title || "")+" "+
+                (chat.lastMessage?.text || "")
+            ).toLowerCase();
+
+            return haystack.includes(query);
+        })
+        .sort((a,b)=>
+            (b.lastMessage?.createdAt || b.createdAt || 0) -
+            (a.lastMessage?.createdAt || a.createdAt || 0)
+        );
+
+    if(!chats.length){
+        list.innerHTML = '<div class="empty">Belum ada percakapan</div>';
+        return;
+    }
+
+    chats.forEach(chat=>{
+        const item = document.createElement("div");
+        item.className = "chat-item"+
+            (chat.id===activeChatId?" active":"");
+
+        const title = document.createElement("h4");
+        title.textContent = chat.title || "Percakapan";
+
+        const preview = document.createElement("p");
+        preview.textContent = chat.lastMessage?.text || "Belum ada pesan";
+
+        item.append(title,preview);
+        item.addEventListener("click",()=>openChat(chat.id));
+        list.appendChild(item);
+    });
+}
+
+/* FILTER */
+document.querySelectorAll(".tab").forEach(button=>{
+    button.addEventListener("click",()=>{
+        document.querySelectorAll(".tab")
+            .forEach(b=>b.classList.remove("active"));
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderChatList();
+    });
+});
+
+$("searchInput").addEventListener("input",renderChatList);
+
+/* BUAT CHAT */
+$("createButton").addEventListener("click",()=>{
+    const choice = prompt(
+        "Ketik 1 untuk chat pribadi atau 2 untuk membuat grup."
+    );
+
+    if(choice === "1") newPrivateChat();
+    if(choice === "2") newGroupChat();
+});
+
+/* CHAT PRIBADI */
+async function newPrivateChat(){
+    const matId = prompt("Masukkan MAT ID teman:");
+    if(!matId) return;
+
+    try{
+        const id = matId.trim().toUpperCase();
+
+        if(id === currentProfile.matId){
+            throw new Error("Tidak bisa membuat chat dengan akun sendiri.");
+        }
+
+        const userSnap = await get(ref(db,"matIds/"+id));
+
+        if(!userSnap.exists()){
+            throw new Error("MAT ID tidak ditemukan.");
+        }
+
+        const otherUid = userSnap.val();
+
+        const profileSnap = await get(ref(db,"users/"+otherUid));
+        if(!profileSnap.exists()){
+            throw new Error("Profil teman tidak ditemukan.");
+        }
+
+        const other = profileSnap.val();
+
+        const chatId = await createChat(
+            "private",
+            other.username,
+            [currentUser.uid,otherUid]
+        );
+
+        await openChat(chatId);
+
+    }catch(error){
+        alert("Gagal membuat chat: "+translateError(error));
+    }
+}
+
+/* CHAT GRUP */
+async function newGroupChat(){
+    const title = prompt("Masukkan nama grup:");
+    if(!title || !title.trim()) return;
+
+    const raw = prompt("Masukkan MAT ID anggota, pisahkan dengan koma:");
+    if(!raw) return;
+
+    try{
+        const ids = raw.split(",")
+            .map(x=>x.trim().toUpperCase())
+            .filter(Boolean);
+
+        const memberSet = new Set([currentUser.uid]);
+
+        for(const id of ids){
+            const snap = await get(ref(db,"matIds/"+id));
+
+            if(!snap.exists()){
+                throw new Error("MAT ID "+id+" tidak ditemukan.");
+            }
+
+            memberSet.add(snap.val());
+        }
+
+        if(memberSet.size < 2){
+            throw new Error("Grup harus memiliki minimal dua anggota.");
+        }
+
+        const chatId = await createChat(
+            "group",
+            title.trim(),
+            [...memberSet]
+        );
+
+        await openChat(chatId);
+
+    }catch(error){
+        alert("Gagal membuat grup: "+translateError(error));
+    }
+}
+
+/* SIMPAN CHAT */
+async function createChat(type,title,memberIds){
+    const chatRef = push(ref(db,"chats"));
+    const chatId = chatRef.key;
+
+    const members = {};
+    memberIds.forEach(uid=>members[uid]=true);
+
+    await set(chatRef,{
+        type,
+        title,
+        ownerUid:currentUser.uid,
+        members,
+        createdAt:Date.now()
+    });
+
+    const updates = {};
+    memberIds.forEach(uid=>{
+        updates["userChats/"+uid+"/"+chatId] = true;
+    });
+
+    await update(ref(db),updates);
+    return chatId;
+}
+
+/* BUKA CHAT */
+async function openChat(chatId){
+    const chat = chatData[chatId];
+
+    if(!chat){
+        alert("Data percakapan belum tersedia.");
+        return;
+    }
+
+    activeChatId = chatId;
+    $("app").classList.add("chat-open");
+    renderChatList();
+
+    $("chatTitle").textContent = chat.title || "Percakapan";
+    $("chatSubtitle").textContent =
+        chat.type === "group" ? "Grup" : "Chat pribadi";
+
+    $("chatAvatar").textContent =
+        (chat.title || "M").charAt(0).toUpperCase();
+
+    $("messageInput").disabled = false;
+    $("sendButton").disabled = false;
+
+    if(messageListener) messageListener();
+
+    messageListener = onValue(
+        ref(db,"chats/"+chatId+"/messages"),
+        snapshot=>{
+            renderMessages(snapshot.val() || {});
+        },
+        error=>{
+            $("connectionStatus").textContent =
+                "Gagal membaca pesan: "+error.message;
+        }
+    );
+}
+
+/* TOMBOL KEMBALI HP */
+$("backButton").addEventListener("click",()=>{
+    $("app").classList.remove("chat-open");
+    activeChatId = null;
+
+    if(messageListener){
+        messageListener();
+        messageListener = null;
+    }
+
+    $("messageInput").disabled = true;
+    $("sendButton").disabled = true;
+
+    $("chatTitle").textContent = "MAT CHAT";
+    $("chatSubtitle").textContent = "Pilih percakapan";
+    $("chatAvatar").textContent = "M";
+
+    $("messages").innerHTML = `
+        <div class="welcome">
+            <h2>MAT CHAT</h2>
+            <p>Pilih percakapan untuk mulai mengobrol.</p>
+        </div>
+    `;
+
+    renderChatList();
+});
+
+/* NAMA PENGIRIM */
+async function getSenderName(uid){
+    if(profileCache[uid]) return profileCache[uid];
+
+    try{
+        const snapshot = await get(ref(db,"users/"+uid+"/username"));
+        profileCache[uid] = snapshot.val() || "Pengguna";
+    }catch{
+        profileCache[uid] = "Pengguna";
+    }
+
+    return profileCache[uid];
+}
+
+/* TAMPILKAN PESAN */
+async function renderMessages(data){
+    const container = $("messages");
+    container.innerHTML = "";
+
+    const entries = Object.entries(data)
+        .sort((a,b)=>
+            (a[1].createdAt || 0)-(b[1].createdAt || 0)
+        );
+
+    if(!entries.length){
+        container.innerHTML =
+            '<div class="welcome"><h2>MAT CHAT</h2><p>Mulai percakapan sekarang.</p></div>';
+        return;
+    }
+
+    for(const [,message] of entries){
+        const bubble = document.createElement("div");
+
+        bubble.className = "message"+
+            (message.senderUid===currentUser.uid?" mine":"");
+
+        if(message.senderUid!==currentUser.uid){
+            const sender = document.createElement("div");
+            sender.className = "sender";
+            sender.textContent = await getSenderName(message.senderUid);
+            bubble.appendChild(sender);
+        }
+
+        const text = document.createElement("div");
+        text.className = "message-text";
+        text.textContent = message.text || "";
+
+        const time = document.createElement("div");
+        time.className = "message-time";
+        time.textContent = new Date(message.createdAt || Date.now())
+            .toLocaleTimeString("id-ID",{
+                hour:"2-digit",
+                minute:"2-digit"
+            });
+
+        bubble.append(text,time);
+        container.appendChild(bubble);
+    }
+
+    container.scrollTop = container.scrollHeight;
+}
+
+/* KIRIM PESAN */
+async function sendMessage(){
+    const text = $("messageInput").value.trim();
+    if(!text || !activeChatId) return;
+
+    if(text.length > 3000){
+        alert("Pesan maksimal 3000 karakter.");
+        return;
+    }
+
+    const chatId = activeChatId;
+    $("sendButton").disabled = true;
+
+    try{
+        const message = {
+            senderUid:currentUser.uid,
+            text,
+            createdAt:Date.now()
+        };
+
+        const messagesRef = ref(db,"chats/"+chatId+"/messages");
+        await set(push(messagesRef),message);
+
+        await update(ref(db,"chats/"+chatId),{
+            lastMessage:message
+        });
+
+        $("messageInput").value = "";
+
+    }catch(error){
+        alert("Pesan gagal dikirim: "+translateError(error));
+    }finally{
+        $("sendButton").disabled = false;
+        $("messageInput").focus();
+    }
+}
+
+$("sendButton").addEventListener("click",sendMessage);
+
+$("messageInput").addEventListener("keydown",event=>{
+    if(event.key==="Enter"){
+        event.preventDefault();
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
